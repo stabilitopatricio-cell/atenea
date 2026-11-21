@@ -1,0 +1,61 @@
+# Atenea — Glosario
+
+> Diccionario de identificadores y términos del proyecto.
+> Documento **vivo**: crece con el código.
+>
+> **Utilidad doble:** sirve de referencia para la futura transición de identificadores al inglés, y facilita la lectura del código a colaboradores angloparlantes.
+
+| Campo | Valor |
+|---|---|
+| **Última revisión** | 2026-11-19 |
+
+---
+
+## 1. Identificadores propios (español ↔ inglés)
+
+Aún no hay identificadores definidos. Esta tabla se irá rellenando a medida que se escriba código.
+
+| Español (actual) | Inglés (futuro) | Paquete / archivo | Notas |
+|---|---|---|---|
+| _(vacío por ahora)_ | | | |
+
+---
+
+## 2. Términos técnicos del ecosistema Go
+
+| Término | Definición breve |
+|---|---|
+| `package` | Declaración que indica a qué paquete pertenece un archivo. Todo archivo `.go` pertenece a uno. |
+| `import` | Declaración de paquetes externos o internos que un archivo necesita. |
+| `func main` | Función de entrada del ejecutable. Es obligatoria en el paquete `main`. |
+| `go run` | Compila y ejecuta un programa Go sin dejar binario en disco. |
+| `go build` | Compila el programa y deja un ejecutable en disco. |
+| `go.mod` | Manifiesto del módulo: nombre, versión de Go y dependencias. |
+| `gofmt` | Herramienta oficial de formato de código Go. |
+| `gopls` | Servidor de lenguaje de Go; motor del autocompletado en el editor. |
+| `struct` | Tipo compuesto que agrupa campos con nombre. Equivalente a un "registro" en otros lenguajes. |
+| `interface` | Tipo que define un conjunto de métodos que otro tipo debe implementar. |
+
+---
+
+## 3. Términos del proyecto
+
+| Término | Definición |
+|---|---|
+| **Módulo** (de Atenea) | Cada una de las funcionalidades independientes que componen la suite. Se numeran (Módulo 0, Módulo 1, etc.) y se cierran antes de abrir el siguiente. |
+| **Paquete** (Go) | Unidad de organización del código. Un directorio con archivos `.go` del mismo `package`. |
+| **Biblioteca** | Directorio `biblioteca/` con la documentación oficial de referencia. Fuente de verdad técnica. |
+
+---
+
+## Registro de cambios de este documento
+
+| Fecha | Cambio |
+|---|---|
+| 2026-11-19 | Creación inicial con estructura y primeros términos. |
+
+---
+
+> - Documento diseñado por Dédalo. 
+
+> - Revisado y validado por Stapaher.
