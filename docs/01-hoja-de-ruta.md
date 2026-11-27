@@ -13,10 +13,13 @@
 
 1. **Un módulo a la vez.** No se abre un módulo nuevo sin cerrar el anterior.
 2. **Criterio de cierre de un módulo** — se considera cerrado cuando:
+
    - Su documento en `docs/modulos/` está completo (objetivo, alcance, no-alcance, dependencias).
    - El código compila sin errores ni advertencias relevantes.
-   - Funciona en un caso real (prueba manual y automatizada documentadas).
+   - **`go test ./...` pasa sin fallos** (pruebas automatizadas en verde).
+   - **La prueba manual está documentada** en la sección "Verificación" del documento del módulo.
    - El módulo, el `CHANGELOG.md` y el glosario están actualizados.
+
 3. **Sin código completo de regalo.** La implementación se construye función a función,
    comprendiendo la sintaxis y el porqué de cada decisión.
 
@@ -74,10 +77,10 @@ espacio en disco y procesos en ejecución. **Solo lectura.**
 - Estructuras (`struct`) y campos.
 - Bucles (`for`, `range`) y condicionales.
 - Formateo de salida con `fmt` (`Printf`, `Sprintf`).
+- **Pruebas automatizadas:** `testing`, `*testing.T`, `t.Error`, `t.Fatalf`, `t.Run`, `go test ./...`, table-driven tests.
+- **Separación obtención / presentación** de funciones (diseño testeable).
 
-**Criterio de cierre:** ejecutar el programa en Windows y obtener por consola los
-cuatro bloques de información, con valores que coincidan (dentro de un margen razonable)
-con los del Administrador de tareas de Windows.
+**Criterio de cierre:** ejecutar el programa en Windows y obtener por consola los cuatro bloques de información, con valores que coincidan (dentro de un margen razonable) con los del Administrador de tareas de Windows.
 
 **Riesgos previstos:**
 - Diferencias entre versiones de Windows en la información devuelta.
@@ -104,6 +107,7 @@ El detalle de cada uno se escribirá en su momento, al abrir el módulo.
 | Fecha | Cambio |
 |---|---|
 | 2026-11-18 | Creación. Detalle de Módulo 0 y Módulo 1; resumen de módulos 2-4. |
+| 2026-11-21 | Concretado el criterio de cierre con `go test ./...` y prueba manual documentada. Añadidos conceptos de testing a los que se verán en el Módulo 1. |
 
 ---
 

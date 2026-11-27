@@ -92,8 +92,8 @@ Ambos firman este documento y aceptan los acuerdos de la sección 4.
    `docs/modulos/`. Qué hace, qué no hace, qué dependencias necesita.
 2. **Implementación** - Se construye función a función. Dédalo explica la sintaxis
    y los conceptos implicados; no se entregan módulos de código completos.
-3. **Verificación** - Se prueba el módulo y se registra en su documento qué se
-   comprobó y con qué resultado.
+3. **Verificación** - Se prueba el módulo con pruebas automatizadas (`go test ./...`)
+   y con prueba manual. Se registra en su documento qué se comprobó y con qué resultado.
 4. **Documentación** - Se actualizan el documento del módulo, el `CHANGELOG.md` y,
    si procede, la `biblioteca/`.
 
@@ -177,6 +177,7 @@ lo que dice la documentación oficial, prevalece la documentación oficial.
 | Fecha | Cambio |
 |---|---|
 | 2026-11-18 | Creación del documento fundacional. Decisiones: nombre Atenea, lenguaje Go, licencia MIT, colaborador Dédalo. |
+| 2026-11-21 | Actualizado el paso de verificación del método de trabajo para incluir pruebas automatizadas. |
 
 ---
 

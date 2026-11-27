@@ -4,7 +4,7 @@
 
 | Campo | Valor |
 |---|---|
-| **Última revisión** | 2026-11-19 |
+| **Última revisión** | 2026-11-21 |
 
 ---
 
@@ -48,6 +48,21 @@ Se siguen las convenciones del lenguaje Go, aunque el contenido sea español:
 Los identificadores **no llevarán tildes ni ñ**: `informacion`, no `información`; `depuracion`, no `depuración`.
 
 Cada identificador nuevo se registrará en `docs/glosario.md` con su traducción al inglés prevista.
+
+### Abreviaturas en identificadores
+
+Se aceptan:
+
+- **Universales del ecosistema Go:** `err`, `ctx`, `i`, `n` (contadores), `r`/`w` (reader/writer), `f` (file), `s` (string).
+- **De dominio universalmente entendidas:** `cpu`, `ram`, `pid`, `id`, `url`, `http`, `api`.
+- **Receptores de una o dos letras:** `p` en `func (p *Proceso) ...` es idiomático en Go (inicial del tipo). Se acepta por convención del lenguaje.
+
+Se rechazan:
+
+- **Abreviaturas crípticas o específicas del codebase:** `p.g`, `p.exe`, `p.pf`. Obligan a consultar la definición para entenderlas.
+- **Encadenamiento de abreviaturas:** `p.g.metodo()` es ilegible aunque cada parte por separado pudiera justificarse.
+
+**Regla práctica:** si alguien ajeno al proyecto necesita abrir el archivo para entender qué significa una abreviatura, no es aceptable. El código debe leerse, no descifrarse.
 
 ---
 
@@ -127,15 +142,99 @@ Se sigue **versionado semántico** (`MAYOR.MENOR.PARCHE`):
 
 Durante la fase de desarrollo inicial, el proyecto permanecerá en `0.x.y`.
 
+### Cuándo se actualiza el CHANGELOG
+
+El `CHANGELOG.md` recibe entradas **solo al publicar una versión** (tag `vX.Y.Z`) o al cerrar un hito significativo (como un módulo completo).
+
+No se actualiza en cada decisión: eso corresponde a la bitácora.
+
+| Documento | Registra | Destinatario | Cuándo |
+|---|---|---|---|
+| CHANGELOG | Qué cambió (resultado) | Usuario de Atenea | Al publicar versión o cerrar módulo |
+| Bitácora | Por qué se decidió (proceso) | Desarrollador de Atenea | Al tomar cada decisión |
+
+La sección `[No publicado]` refleja solo lo que está cerrado y listo para publicarse.
+
 ---
 
-## 11. Documentación
+## 11. Pruebas
+
+Las pruebas automatizadas forman parte del método de trabajo desde el Módulo 1.
+No son un extra opcional: una función no se da por terminada sin su prueba.
+
+### 11.1 Estructura
+
+- **Un archivo de test por archivo de código**, en el mismo directorio:
+  `memoria.go` → `memoria_test.go`.
+- **Mismo paquete que el código** (`package sistema`, no `package sistema_test`),
+  salvo que se quiera probar exclusivamente la API pública. Para tests unitarios,
+  mismo paquete.
+- **Nomenclatura:** `func TestXxx(t *testing.T)`, donde `Xxx` es el nombre de la
+  función o del comportamiento probado.
+
+### 11.2 Enfoque
+
+| Enfoque | Cuándo usarlo |
+|---|---|
+| **Test simple** (`func TestXxx(t *testing.T)`) | Un solo caso, sin variaciones |
+| **Table-driven** | Varios casos de entrada/salida para la misma función |
+
+En table-driven, cada caso se ejecuta como un **subtest** con `t.Run(nombre, func(t *testing.T) {...})`,
+para que el fallo identifique qué caso concreto falló.
+
+### 11.3 Separación obtención / presentación
+
+Las funciones que **obtienen datos** deben separarse de las que **los muestran por consola**.
+Las primeras devuelven un valor y son testeables; las segundas se verifican manualmente.
+
+Ejemplo: `ObtenerInfoMemoria()` devuelve `(*mem.VirtualMemoryStat, error)` y se testea;
+`MostrarInfoMemoria()` formatea y escribe, y se verifica con ejecución manual.
+
+### 11.4 Cuándo se ejecutan
+
+- **Durante el desarrollo:** `go test ./...` tras implementar o modificar una función.
+- **Antes de cerrar un módulo:** `go test ./...` debe pasar sin fallos. Es parte del
+  criterio de cierre.
+- **En cada commit significativo**, si el proyecto ya está en fase de commits incrementales.
+
+### 11.5 Cobertura
+
+La cobertura es un **indicador**, no un objetivo. Se busca cubrir los caminos con lógica
+real (éxito, error, casos límite), no alcanzar un porcentaje concreto. Un 100% de cobertura
+con tests triviales no aporta valor; un 60% que cubre los caminos críticos, sí.
+
+### 11.6 Alcance
+
+La regla aplica **desde el Módulo 1 en adelante**. El Módulo 0 fue fase de cimientos
+(entorno, estructura, documentación) y no tuvo código funcional que testear.
+
+--
+
+## 12. Documentación
 
 - Todo en Markdown.
 - Un documento por módulo en `docs/modulos/`.
 - Decisiones relevantes en `docs/bitacora/`.
 - `CHANGELOG.md` actualizado en cada versión.
 - La Biblioteca (`biblioteca/`) es la fuente de verdad técnica.
+
+### Momento de la documentación
+
+Cada documento tiene un momento natural de escritura. Documentar en el momento
+equivocado produce documentos que mienten o que pierden contexto.
+
+| Documento | Cuándo se escribe | Por qué |
+|---|---|---|
+| **Diseño del módulo** (`docs/modulos/`) | **Antes** de implementar | Es el plano: evita improvisar y sirve de checklist |
+| **Bitácora** (`docs/bitacora/`) | **Después**, de inmediato (misma sesión) | Las alternativas descartadas solo existen después de haberlas considerado. Escribirla antes sería inventar el rationale |
+| **Verificación** (sección del módulo) | **Después** de implementar y probar | Registra resultados reales, no previsiones |
+| **Glosario** | **Continuo**: al crear cada identificador | Crece con el código |
+| **CHANGELOG** | **Al cerrar hito** (versión o módulo) | Regla ya establecida en la sección 10 |
+
+**Riesgo de documentar solo antes:** se documentan intenciones que cambian; el documento miente.
+**Riesgo de documentar solo después:** se olvidan detalles, alternativas y el porqué.
+
+**El equilibrio:** diseño antes (estable, cambia poco); decisiones después (inmediatas, mientras están frescas).
 
 ---
 
@@ -144,6 +243,9 @@ Durante la fase de desarrollo inicial, el proyecto permanecerá en `0.x.y`.
 | Fecha | Cambio |
 |---|---|
 | 2026-11-19 | Creación inicial. |
+| 2026-11-21 | Adición del apartado de **Abreviaturas en identificadores**, en la sección 3.
+| | Adición de la sección 11 "Pruebas" y renumeración de la sección "Documentación" de 11 -> 12.
+| 2026-11-27 | Adición de protocolo procedimental respecto al Momento de la Documentación, integrado en la sección 12.
 
 ---
 

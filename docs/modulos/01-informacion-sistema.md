@@ -1,0 +1,131 @@
+# Módulo 1 — Información del sistema
+
+> Documento de diseño. Se escribe **antes** de implementar el módulo.
+
+| Campo | Valor |
+|---|---|
+| **Módulo** | 1 |
+| **Estado** | En diseño |
+| **Última revisión** | 2026-11-21 |
+
+---
+
+## 1. Objetivo
+
+Mostrar por consola información de los recursos del sistema: uso de CPU, memoria RAM,
+espacio en disco y procesos en ejecución. **Solo lectura.**
+
+---
+
+## 2. Alcance
+
+- Obtener y mostrar uso de CPU (global y por núcleo lógico).
+- Obtener y mostrar número de núcleos (físicos y lógicos).
+- Obtener y mostrar uso de memoria RAM (total, usada, libre, porcentaje).
+- Obtener y mostrar espacio ocupado/libre por cada disco o partición montada.
+- Listar procesos en ejecución (PID y nombre).
+
+---
+
+## 3. No-alcance
+
+- **No modifica** nada del sistema.
+- **No mata procesos** (eso será el Módulo 3).
+- **No tiene interfaz gráfica**: salida por consola.
+- **No guarda histórico** ni logs persistentes.
+- **No distingue** qué procesos son del sistema y cuáles del usuario.
+- **No filtra ni ordena** procesos por criterios configurables (versión inicial).
+- **No es multiplataforma**: se diseña para Windows. Aunque `gopsutil` funcione en otros
+  sistemas, no se probará ni se garantizará fuera de Windows.(versión inicial)
+
+---
+
+## 4. Dependencias
+
+| Dependencia | Tipo | Uso |
+|---|---|---|
+| `github.com/shirou/gopsutil/v4/cpu` | Externa | Uso de CPU y número de núcleos |
+| `github.com/shirou/gopsutil/v4/mem` | Externa | Información de memoria RAM |
+| `github.com/shirou/gopsutil/v4/disk` | Externa | Particiones y espacio en disco |
+| `github.com/shirou/gopsutil/v4/process` | Externa | Listado de procesos |
+| `fmt` | Estándar | Formateo de salida por consola |
+| `time` | Estándar | Intervalo de medida para `cpu.Percent` |
+
+Todas las firmas verificadas contra la documentación oficial (ver `biblioteca/gopsutil/README.md`).
+
+---
+
+## 5. Decisiones de diseño
+
+| # | Decisión | Razón |
+|---|---|---|
+| 1 | **Un paquete `internal/sistema/` con un archivo por recurso** | Simple, legible, sin sobreestructura. Migrable a subpaquetes si crece |
+| 2 | **`main` corto: delega en `sistema`** | Coherente con la convención: la lógica vive en `internal/`, no en `cmd/` |
+| 3 | **Cada función devuelve su resultado y su error** | El llamante decide qué hacer con el fallo; no se oculta |
+| 4 | **Un fallo parcial no aborta el módulo** | Si la CPU falla pero la memoria no, se muestra lo que se pueda y se informa del fallo parcial |
+| 5 | **Salida por consola con secciones separadas** | Legibilidad; cada bloque con su encabezado |
+| 6 | **Intervalo de `cpu.Percent` breve (1s)** | Muestra representativa sin bloquear la ejecución |
+
+---
+
+## 6. Funciones previstas
+
+Lista de responsabilidades. Las firmas exactas se definirán al implementar.
+
+| Función | Paquete | Responsabilidad |
+|---|---|---|
+| `MostrarInfoCPU` | `sistema` | Obtener y mostrar uso de CPU y número de núcleos |
+| `MostrarInfoMemoria` | `sistema` | Obtener y mostrar uso de RAM |
+| `MostrarInfoDiscos` | `sistema` | Obtener y mostrar particiones y espacio |
+| `MostrarProcesos` | `sistema` | Listar procesos en ejecución |
+| `MostrarInformacion` | `sistema` | Orquestar las cuatro anteriores |
+
+`main` llamará únicamente a `MostrarInformacion`.
+
+---
+
+## 7. Criterios de cierre
+
+- El programa compila sin errores ni advertencias relevantes.
+- Ejecutado en Windows, imprime los cuatro bloques (CPU, RAM, discos, procesos).
+- Los valores son razonablemente coherentes con el Administrador de tareas de Windows
+  (no se exige exactitud al decimal; sí orden de magnitud y tendencia).
+- El código pasa por `gofmt`.
+- El documento de módulo, el `CHANGELOG.md` y el glosario están actualizados.
+- Prueba manual documentada.
+
+---
+
+## 8. Riesgos previstos
+
+| Riesgo | Detección | Mitigación |
+|---|---|---|
+| Diferencias entre versiones de Windows en los datos devueltos | Comparar con Administrador de tareas en el equipo de desarrollo | Documentar la versión de Windows usada en la prueba |
+| Permisos insuficientes para datos de procesos | Error devuelto por `process.Processes()` | Informar del fallo parcial; no abortar el módulo |
+| Cambios de API en `gopsutil` entre versiones | Fallo de compilación | Verificar contra `biblioteca/gopsutil/README.md` antes de escribir código |
+| Salida ilegible con muchos discos o procesos | Prueba manual | Formateo claro; si es necesario, paginar o truncar en versión futura |
+
+---
+
+## Verificación
+
+| Fecha | Función | Método | Resultado |
+|---|---|---|---|
+| 2026-11-21 | `ObtenerInfoRAM` | `go test ./...` | Test pasa: datos no nulos, `Total > 0`, `UsedPercent` en rango |
+| 2026-11-21 | `MostrarInfoRAM` | Ejecución en Windows; comparación con Administrador de tareas | Valores coherentes en orden de magnitud. Precisión: 2 decimales (Atenea) vs. 1 decimal (Windows), aceptado |
+| 2026-11-22 | `MostrarInfoRAM` | `go test ./...` (smoke test) | Test pasa: la función no devuelve error |
+
+---
+
+## 9. Registro de cambios de este documento
+
+| Fecha | Cambio |
+|---|---|
+| 2026-11-21 | Creación inicial del diseño. |
+| 2026-11-22 | Registrada la verificación de las funciones de RAM. |
+
+---
+
+> - Documento diseñado por Dédalo. 
+
+> - Revisado y validado por Stapaher.

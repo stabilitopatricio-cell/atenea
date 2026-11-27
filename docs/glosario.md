@@ -17,8 +17,9 @@ Aún no hay identificadores definidos. Esta tabla se irá rellenando a medida qu
 
 | Español (actual) | Inglés (futuro) | Paquete / archivo | Notas |
 |---|---|---|---|
-| _(vacío por ahora)_ | | | |
-
+| `ObtenerInfoRAM` | `GetRAMInfo` | `internal/sistema/ram.go` | Obtiene el estado de memoria RAM vía gopsutil |
+| `MostrarInfoRAM` | `ShowRAMInfo` | `internal/sistema/ram.go` | Formatea y muestra por consola la información de RAM |
+| `ram.go` | `ram.go` | `internal/sistema/` | Archivo de funciones relacionadas con RAM |
 ---
 
 ## 2. Términos técnicos del ecosistema Go
@@ -53,6 +54,7 @@ Aún no hay identificadores definidos. Esta tabla se irá rellenando a medida qu
 | Fecha | Cambio |
 |---|---|
 | 2026-11-19 | Creación inicial con estructura y primeros términos. |
+| 2026-11-22 | Adición de los identificadores `ObtenerInfoRAM`, `MostrarInfoRAM` y `ram.go`
 
 ---
 
