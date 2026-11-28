@@ -125,11 +125,14 @@ atenea/
 ├── README.md
 ├── CHANGELOG.md
 ├── LICENSE
+├── SECURITY.md
 ├── .gitignore
 ├── docs/
 │ ├── 00-fundamentos.md
 │ ├── 01-hoja-de-ruta.md
 │ ├── 02-convenciones.md
+│ ├── glosario.md
+│ ├── README.md
 │ ├── modulos/
 | | └── README.md
 │ └── bitacora/
@@ -140,6 +143,7 @@ atenea/
 │ └── README.md
 ├── internal/
 │ └── README.md
+├── do.sum
 └── go.mod 
 ```
 
