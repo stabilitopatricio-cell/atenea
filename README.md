@@ -55,7 +55,7 @@ Si es la primera ejecución, Go descargará las dependencias declaradas en `go.m
 
 ## Cómo ejecutar los tests
 
-`go test ./...´
+`go test ./...`
 
 Para ver el detalle de cada test:
 
