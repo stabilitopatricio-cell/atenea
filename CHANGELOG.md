@@ -14,7 +14,7 @@ versionado semántico (MAYOR.MENOR.PARCHE).
 - Módulo 0: entorno de desarrollo (Go, VS Code, Git), repositorio, `go.mod` y estructura `cmd/`+`internal/`.
 - Documento fundacional, hoja de ruta, convenciones y glosario.
 - Biblioteca: conceptos fundamentales de Go, referencias de Git y gopsutil.
-- READMEs por carpeta, LICENSE (MIT) y .gitignore.
+- READMEs por carpeta, LICENSE (MIT) y `.gitignore`.
 - README ampliado: descripción del proyecto, estado de módulos, requisitos, ejecución y tests.
 - `SECURITY.md`: política de reporte de vulnerabilidades mediante el reporte privado de GitHub.
 
