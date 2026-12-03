@@ -1,21 +1,19 @@
-# biblioteca/go/
+# Go — Documentación oficial
 
 Documentación oficial del lenguaje Go y su ecosistema.
 
-**Función:** centralizar las fuentes oficiales sobre el lenguaje Go, su sintaxis, sus herramientas y su biblioteca estándar.
+## Objeto de existencia
 
-**Qué debe haber aquí:**
-- `conceptos-fundamentales.md` y futuros documentos propios sobre el lenguaje.
-- Subcarpetas por tema cuando exista material suficiente (`modules/`, etc.).
+**Qué contiene:** documentación oficial del lenguaje Go, su sintaxis, sus herramientas
+y su biblioteca estándar. Cuando exista material suficiente sobre un tema, se agrupa
+en una subcarpeta propia.
 
-**Qué NO va aquí:** documentación de bibliotecas de terceros (cada una tiene su
+**Qué no contiene:** documentación de bibliotecas de terceros (cada una tiene su
 propia carpeta en la raíz de `biblioteca/`).
 
-## Índice
+## Protocolo
 
-| Documento | Contenido |
-|---|---|
-| `conceptos-fundamentales.md` | Siete conceptos básicos del Módulo 0, con enlaces a fuentes oficiales |
+Los archivos de contenido de esta carpeta siguen las [convenciones generales](../../docs/02-convenciones.md#2-nombres-de-archivos-y-carpetas) y el [criterio de versión](../README.md#criterios-de-estructuración) de la biblioteca.
 
 ---
 

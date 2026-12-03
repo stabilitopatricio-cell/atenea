@@ -1,21 +1,22 @@
-# docs/modulos/
+# Módulos — Documentación de diseño
 
 Documentación de diseño de cada módulo de Atenea.
 
-**Función:** albergar un documento por módulo, escrito **antes** de implementarlo, que defina qué hace, qué no hace y cómo se sabrá que está terminado.
+## Objeto de existencia
 
-**Qué debe haber aquí:**
-- Un documento por módulo, nombrado con prefijo numérico: `01-informacion-sistema.md`, `02-limpieza-temporales.md`, etc.
-- Cada documento sigue la estructura fijada: objetivo, alcance, no-alcance, dependencias, decisiones de diseño, funciones previstas, criterios de cierre y riesgos.
+**Qué contiene:** un documento por módulo, escrito **antes** de implementarlo, que
+define qué hace, qué no hace y cómo se sabrá que está terminado.
 
-**Qué NO va aquí:** notas de implementación diarias (esas van en `bitacora/`), código
-fuente, ni documentación de bibliotecas externas (esa vive en `biblioteca/`).
+**Qué no contiene:** notas de implementación diarias (esas van en `bitacora/`),
+código fuente, ni documentación de bibliotecas externas (esa vive en `biblioteca/`).
 
-## Índice
+## Protocolo
 
-| Documento | Módulo | Estado |
-|---|---|---|
-| _(vacío por ahora)_ | | |
+- **Nombre:** `0X-nombre.md`, con `0X` el número de módulo y `nombre` conforme a [convenciones](../02-convenciones.md#2-nombres-de-archivos-y-carpetas).
+- **Un documento por módulo**, escrito antes de implementar. El documento es el
+  plano: evita improvisar y sirve de checklist durante la implementación.
+- **Estructura interna:** objetivo, alcance, no-alcance, dependencias, decisiones
+  de diseño, funciones previstas, criterios de cierre y riesgos.
 
 ---
 

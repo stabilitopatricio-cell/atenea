@@ -1,29 +1,36 @@
-# docs/
+# docs — Documentación interna del proyecto
 
 Documentación interna del proyecto Atenea.
 
-**Función:** concentrar la documentación normativa, descriptiva y de seguimiento del proyecto.
+## Objeto de existencia
 
-**Qué debe haber aquí:**
-- Documentos numerados con prefijo (`00-`, `01-`, `02-...`) para los de nivel general.
-- `bitacora/` — decisiones fechadas.
-- `modulos/` — un documento por módulo.
-- `glosario.md` — diccionario de identificadores y términos.
+**Qué contiene:** la documentación normativa, descriptiva y de seguimiento del
+proyecto: los documentos de nivel general, el registro de decisiones, el diseño
+de cada módulo y el glosario de identificadores.
 
-**Qué NO va aquí:** código fuente, binarios, documentación oficial de terceros
+**Qué no contiene:** código fuente, binarios, ni documentación oficial de terceros
 (esa vive en `biblioteca/`).
 
-## Índice
+## Protocolo
 
-| Documento | Contenido |
+- **Documentos de nivel general:** prefijo numérico (`00-`, `01-`, `02-…`) que fija
+  su orden de lectura.
+- **Carpetas**: De ser necesaria una carpeta, se creará cuando existan al menos 3 archivos que contener.
+
+#### · **Índice de navegación:** si se necesita, se crea `indice.md` en esta carpeta.
+Es un archivo mutable que lista los documentos existentes y su función. No se considera documentación normativa.
+
+| Regla | Detalle |
 |---|---|
-| `00-fundamentos.md` | Origen, propósito y reglas del proyecto |
-| `01-hoja-de-ruta.md` | Plan de módulos y criterios de cierre |
-| `02-convenciones.md` | Reglas de estilo y organización |
-| `glosario.md` | Diccionario de identificadores y términos |
-| `bitacora/` | Registro fechado de decisiones |
-| `modulos/` | Un documento por módulo |
+| Estructura | Tabla  Documento - Función . Primero los documentos en orden numérico, después las carpetas. |
+| Qué no incluye | Estado, fechas de modificación ni resumen de contenido. Solo nombre y función en una línea. |
+| Cuándo se actualiza | Al añadir, eliminar o renombrar un documento de nivel general o una carpeta. |
+    
+Ejemplo:
 
+| Documento | Función |
+|---|---|
+| `00-ejemplo.md` | Función del documento |
 ---
 
 > - Documento diseñado por Dédalo. 
