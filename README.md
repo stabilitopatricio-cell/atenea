@@ -71,7 +71,7 @@ sensores. Es un resultado válido: documenta una limitación de la plataforma, n
 - [Documento fundacional](docs/00-fundamentos.md) — origen, propósito y reglas del proyecto
 - [Hoja de ruta](docs/01-hoja-de-ruta.md) — plan de módulos y criterios de cierre
 - [Convenciones](docs/02-convenciones.md) — reglas de estilo y organización
-- [Glosario](docs/glosario.md) — diccionario de identificadores y términos
+- [Glosario](docs/03-glosario.md) — diccionario de identificadores y términos
 - [Bitácora](docs/bitacora/) — registro fechado de decisiones
 - [Biblioteca](biblioteca/) — fuentes oficiales de referencia
 
