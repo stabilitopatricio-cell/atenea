@@ -85,6 +85,7 @@ Diseño → Implementación → Verificación → Documentación → Cierre
 
 ### 3.2 Regla de oro de la implementación
 
+> Normas de arquitectura de código en el archivo de convenciones, Sección 14.
 > **Una función + su test.** No se da una función por terminada sin su prueba.
 > Excepción documentada: las funciones `Mostrar*` (presentación) se verifican manualmente.
 
@@ -126,46 +127,11 @@ Al inicio de cada sesión, Dédalo debe:
 
 ---
 
-## 5. Estructura del repositorio y función de cada documento
-atenea/
-├── README.md ← Presentación pública del proyecto (se ve en GitHub)
-├── SECURITY.md ← Política de reporte de vulnerabilidades
-├── LICENSE ← Licencia MIT
-├── CHANGELOG.md ← Qué cambió en cada versión/hito (destinatario: usuario)
-├── .gitignore ← Exclusiones de Git
-├── go.mod / go.sum ← Manifiesto del módulo y sumas de verificación
-├── cmd/
-│ └── atenea/
-│ ├── main.go ← Punto de entrada. Orquestador, no presentador
-│ └── README.md ← Función de la carpeta de ejecutables
-├── internal/
-│ ├── README.md ← Función de la lógica interna
-│ └── sistema/
-│ ├── ram.go ← ObtenerInfoRAM, MostrarInfoRAM
-│ ├── ram_test.go
-│ ├── cpu.go ← ObtenerNumNucleos, ObtenerNombreCPU, ObtenerTemperaturasCPU, ObtenerUsoCPU, MostrarInfoCPU
-│ └── cpu_test.go
-├── docs/
-│ ├── README.md ← Índice de la documentación interna
-│ ├── 00-fundamentos.md ← Origen, propósito, acuerdos de colaboración, hoja de ruta resumida
-│ ├── 01-hoja-de-ruta.md ← Plan de módulos, criterios de cierre, conceptos por módulo
-│ ├── 02-convenciones.md ← Normativa: idioma, nombres, formato, commits, pruebas, fechas, versionado
-│ ├── 03-glosario.md ← Diccionario español↔inglés de identificadores + términos técnicos
-│ ├── 04-protocolo-de-colaboracion.md ← Este documento
-│ ├── bitacora/ ← Registro fechado de decisiones (destinatario: desarrollador)
-│ └── modulos/ ← Diseño de cada módulo, escrito antes de implementar
-└── biblioteca/
-├── README.md ← Índice de fuentes oficiales + criterios de estructuración
-├── go/ ← Documentación oficial del lenguaje Go
-│ ├── README.md
-│ └── conceptos-fundamentales.md
-├── gopsutil/ ← API verificada de gopsutil v4 (fuente de verdad)
-│ └── README.md
-├── git/ ← Enlaces a documentación oficial de Git
-│ └── README.md
-├── api-win32/ ← (pendiente) Documentación de APIs de Windows
-├── markdown/ ← (pendiente) Referencia de Markdown
-└── licencias/ ← (pendiente) Textos legales de licencias
+## 5. Estructura del repositorio
+
+El árbol de archivos real se consulta con `tree /F` o con `git status` + `git log`.
+No se duplica aquí: un árbol copiado se desincroniza en cuanto se añade o renombra
+un archivo.
 
 **Qué documento consultar para cada duda:**
 
@@ -181,27 +147,11 @@ atenea/
 
 ---
 
-## 6. Foto de estado a 2026-11-28
+## 6. Estado del proyecto
 
-> **Aviso:** esta sección caduca. El estado real se toma de `01-hoja-de-ruta.md`
-> y de la última entrada de bitácora. Se incluye solo como orientación inicial.
-
-| Elemento | Estado |
-|---|---|
-| **Módulo 0** | ✅ Cerrado |
-| **Módulo 1 — RAM** | ✅ `ObtenerInfoRAM`, `MostrarInfoRAM`, tests en verde |
-| **Módulo 1 — CPU** | ✅ `ObtenerNumNucleos`, `ObtenerNombreCPU`, `ObtenerTemperaturasCPU` (SKIP en el equipo de desarrollo por WMI), `ObtenerUsoCPU`, `MostrarInfoCPU`. Tests en verde |
-| **Módulo 1 — Discos** | ⏳ Pendiente |
-| **Módulo 1 — Procesos** | ⏳ Pendiente |
-| **Módulo 1 — `MostrarInformacion` (orquestador)** | ⏳ Pendiente |
-| **`main.go`** | 🔄 Llama solo a `MostrarInfoRAM`. Falta integrar CPU, discos y procesos |
-| **Refactorización visual** | ⏳ Pendiente (estética: godoc copiado, `%2.f`, saltos de línea, `%v` sobre slice) |
-| **Glosario** | 🔄 Parcial: incluye identificadores de RAM; faltan los de CPU |
-| **Repositorio GitHub** | ✅ Público, con ruleset de protección, secret scanning, push protection y Dependabot activos |
-| **Tag de versión** | ⏳ Pendiente de decisión (`v0.0.1` vs `v0.1.0`; recomendación: `v0.1.0`) |
-
-**Dependencias:** `github.com/shirou/gopsutil/v4 v4.26.10` (y transitivas).
-**Lenguaje:** Go 1.27.4. **Plataforma:** Windows x86-64.
+El estado real está en `docs/01-hoja-de-ruta.md` y en la última entrada de
+`docs/bitacora/`. No se duplica aquí: una foto de estado caduca en cuanto se
+toma.
 
 ---
 
@@ -244,6 +194,7 @@ Breve, porque el método manda y el estilo es secundario:
 > Lee `docs/04-protocolo-de-colaboracion.md` y aplícalo. Después, solicítame
 > los archivos del protocolo de arranque (sección 4) y confirma conmigo el
 > estado real antes de proponer el siguiente paso. No des nada por supuesto.
+> Si tienes dudas consulta a Stapaher.
 
 ---
 
