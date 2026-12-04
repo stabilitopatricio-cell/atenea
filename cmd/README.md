@@ -1,22 +1,20 @@
-# cmd/
+# cmd — Ejecutables del proyecto
 
 Ejecutables del proyecto Atenea.
 
-**Función:** albergar el punto de entrada de cada binario que produce el proyecto.
+## Objeto de existencia
+
+**Qué contiene:** el punto de entrada de cada binario que produce el proyecto.
 Cada subcarpeta corresponde a un ejecutable, nombrado según el binario resultante.
 
-**Qué debe haber aquí:**
-- Una subcarpeta por ejecutable (`cmd/atenea/`, `cmd/<otro>/` cuando exista).
-- Dentro de cada una, un `main.go` corto: arrancar, invocar los módulos, terminar.
+**Qué no contiene:** lógica de negocio. Esa vive en `internal/`. Si `main.go`
+crece más allá de unas pocas líneas, algo se ha colocado mal.
 
-**Qué NO va aquí:** lógica de negocio. Esa vive en `internal/`. Si `main.go` crece
-más allá de unas pocas líneas, algo se ha colocado mal.
+## Protocolo
 
-## Índice
-
-| Subcarpeta | Ejecutable | Estado |
-|---|---|---|
-| `atenea/` | `atenea.exe` | En construcción (Módulo 1) |
+- **Una subcarpeta por ejecutable**, nombrada según el binario resultante.
+- **Dentro de cada subcarpeta, un `main.go` corto:** arrancar, invocar los módulos,
+  terminar. El rol de `main` está definido en [convenciones](../docs/02-convenciones.md).
 
 ---
 

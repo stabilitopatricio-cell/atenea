@@ -86,8 +86,7 @@ Diseño → Implementación → Verificación → Documentación → Cierre
 ### 3.2 Regla de oro de la implementación
 
 > **Una función + su test.** No se da una función por terminada sin su prueba.
-> Excepción documentada: las funciones `Mostrar*` (presentación) se verifican
-> manualmente y su test es un smoke test mínimo (que no devuelvan error).
+> Excepción documentada: las funciones `Mostrar*` (presentación) se verifican manualmente.
 
 ### 3.3 Separación obtención / presentación
 
@@ -117,7 +116,7 @@ Al inicio de cada sesión, Dédalo debe:
    - `docs/00-fundamentos.md`
    - `docs/01-hoja-de-ruta.md`
    - `docs/02-convenciones.md`
-   - `docs/glosario.md`
+   - `docs/03-glosario.md`
    - La **última entrada** de `docs/bitacora/`
    - El **documento del módulo en curso** (`docs/modulos/0X-*.md`)
    - El **árbol de archivos** del código (`tree /F` o `git status` + `git log --oneline`)
@@ -175,7 +174,7 @@ atenea/
 | ¿Por qué existe el proyecto? ¿Qué acordamos? | `docs/00-fundamentos.md` |
 | ¿Qué toca ahora? ¿Cuándo se cierra un módulo? | `docs/01-hoja-de-ruta.md` |
 | ¿Cómo se nombra? ¿Cómo se formatea? ¿Qué convención aplica? | `docs/02-convenciones.md` |
-| ¿Cómo se llama este identificador en inglés? | `docs/glosario.md` |
+| ¿Cómo se llama este identificador en inglés? | `docs/03-glosario.md` |
 | ¿Por qué se tomó esta decisión? | `docs/bitacora/` |
 | ¿Qué debe hacer este módulo y qué no? | `docs/modulos/` |
 | ¿Cuál es la firma real de esta función de gopsutil? | `biblioteca/gopsutil/README.md` |

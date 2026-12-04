@@ -1,12 +1,13 @@
-# cmd/atenea
+# atenea — Ejecutable principal
 
 Punto de entrada del ejecutable de Atenea.
 
-Aquí vivirá `main.go`, que será corto: arrancar el programa, invocar los módulos
-y terminar. La lógica de cada módulo NO va aquí, sino en `internal/`.
+## Objeto de existencia
 
----
+**Qué contiene:** el `main.go` del ejecutable `atenea` y archivos de tests.
 
-> - Documento diseñado por Dédalo. 
+**Qué no contiene:** lógica de negocio. Esa vive en `internal/`.
 
-> - Revisado y validado por Stapaher.
+## Protocolo
+
+No aplica.
