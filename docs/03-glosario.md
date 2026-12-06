@@ -6,7 +6,7 @@ Diccionario de identificadores y términos del proyecto. Documento **vivo**: cre
 
 | Campo | Valor |
 | ------ | ------ |
-| **Última revisión** | 2026-12-03 |
+| **Última revisión** | 2026-12-05 |
 
 ---
 
@@ -22,6 +22,9 @@ Tabla de equivalencias entre el identificador en español (utilizado en la fase 
 | `ObtenerInfoCPU` | `GetCPUInfo` | `internal/sistema/cpu.go` | Obtiene el uso global de CPU vía gopsutil |
 | `MostrarInfoCPU` | `ShowCPUInfo` | `internal/sistema/cpu.go` | Formatea y muestra por consola la información de CPU |
 | `cpu.go` | `cpu.go` | `internal/sistema/` | Archivo de funciones relacionadas con CPU |
+| `ObtenerInfoDiscos` | `GetDiskInfo` | `internal/sistema/discos.go` | Obtiene la información de uso de espacio de las particiones activas vía gopsutil |
+| `MostrarInfoDiscos` | `ShowDiskInfo` | `internal/sistema/discos.go` | Formatea y muestra por consola la información de uso de espacio de discos |
+| `discos.go` | `disks.go` | `internal/sistema/` | Archivo de funciones relacionadas con discos y almacenamiento |
 
 ---
 
@@ -59,8 +62,10 @@ Tabla de equivalencias entre el identificador en español (utilizado en la fase 
 | 2026-11-19 | Creación inicial con estructura y primeros términos. |
 | 2026-11-22 | Adición de los identificadores del bloque RAM (`ObtenerInfoRAM`, `MostrarInfoRAM`, `ram.go`). |
 | 2026-12-03 | Adición de los identificadores del bloque CPU (`ObtenerInfoCPU`, `MostrarInfoCPU`, `cpu.go`) y actualización de la revisión general. |
+| 2026-12-05 | Adición de los identificadores del bloque Discos (`ObtenerInfoDiscos`, `MostrarInfoDiscos`, `discos.go`). |
 
 ---
 
-* Documento diseñado por Dédalo.
-* Revisado y validado por Stapaher.
+> - Documento diseñado por Dédalo.
+
+> - Revisado y validado por Stapaher.
