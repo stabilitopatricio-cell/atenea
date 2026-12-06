@@ -12,5 +12,6 @@ func main() {
 
 	sistema.MostrarInfoRAM()
 	sistema.MostrarInfoCPU()
+	sistema.MostrarInfoDiscos()
 
 }

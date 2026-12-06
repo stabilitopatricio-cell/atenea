@@ -6,7 +6,7 @@ Documento de diseño. Se escribe **antes** de implementar el módulo y se actual
 | ------ | ------ |
 | **Módulo** | 1 |
 | **Estado** | En curso |
-| **Última revisión** | 2026-12-03 |
+| **Última revisión** | 2026-12-05 |
 
 --------------------------------------------------------------------------------
 
@@ -76,8 +76,8 @@ Siguiendo la Sección 14.3 de `02-convenciones.md`, se mantiene la separación e
 | `MostrarInfoRAM` | sistema | Formatear y mostrar en consola la RAM | Presentación | **Completado y verificado** |
 | `ObtenerInfoCPU` | sistema | Obtener porcentaje de CPU y número de núcleos | Obtención | **Completado y testeado** |
 | `MostrarInfoCPU` | sistema | Formatear y mostrar en consola la CPU | Presentación | **Completado y verificado** |
-| `ObtenerInfoDiscos` | sistema | Obtener particiones y espacio de discos | Obtención | Pendiente |
-| `MostrarInfoDiscos` | sistema | Formatear y mostrar en consola los discos | Presentación | Pendiente |
+| `ObtenerInfoDiscos` | sistema | Obtener particiones y espacio de discos | Obtención | **Completado y testeado** |
+| `MostrarInfoDiscos` | sistema | Formatear y mostrar en consola los discos | Presentación | **Completado y verificado** |
 | `ObtenerProcesos` | sistema | Obtener lista de procesos activos | Obtención | Pendiente |
 | `MostrarProcesos` | sistema | Formatear y mostrar en consola los procesos | Presentación | Pendiente |
 | `MostrarInformacion` | sistema | Orquestar la llamada a los cuatro bloques de presentación | Orquestador | Pendiente de integración final |
@@ -114,9 +114,10 @@ Siguiendo la Sección 14.3 de `02-convenciones.md`, se mantiene la separación e
 | ------ | ------ | ------ | ------ |
 | 2026-11-21 | `ObtenerInfoRAM` | `go test ./...` | Test pasa: datos no nulos, Total > 0, UsedPercent en rango |
 | 2026-11-21 | `MostrarInfoRAM` | Ejecución en Windows; comparación con Administrador de tareas | Valores coherentes en orden de magnitud. Precisión: 2 decimales (Atenea) vs. 1 decimal (Windows), aceptado |
-| 2026-11-22 | `MostrarInfoRAM` | `go test ./...` (smoke test) | Test pasa: la función no devuelve error |
 | 2026-11-27 | `ObtenerInfoCPU` | `go test ./...` | Test pasa: número de núcleos > 0 y porcentaje en rango validado |
 | 2026-11-27 | `MostrarInfoCPU` | Ejecución en Windows; comparación con Administrador de tareas | Muestra porcentaje global y desglose por núcleo de forma coherente |
+| 2026-12-05 | `ObtenerInfoDiscos` | `go test ./...` | Test pasa: detecta particiones activas, valida `Path` no vacío, `Total` > 0 y `UsedPercent` en rango [0-100%]. Tolerancia a fallos en unidades inaccesibles confirmada. |
+| 2026-12-05 | `MostrarInfoDiscos` | Ejecución manual (`go run cmd/atenea/main.go`); comparación con Administrador de tareas | Bloque formateado en GB (Total, Usado, Libre) y porcentaje de uso por partición presentado correctamente en consola. NOTA: No tengo información en el tipo de formato de archivos (Quedará pendiente de solucionar en alguna refactorización), no obstante es concidente con el administrador de tareas |
 
 --------------------------------------------------------------------------------
 
@@ -128,6 +129,8 @@ Siguiendo la Sección 14.3 de `02-convenciones.md`, se mantiene la separación e
 | 2026-11-22 | Registrada la verificación de las funciones de RAM. |
 | 2026-11-27 | Registrada la verificación de las funciones de CPU. |
 | 2026-12-03 | Actualización de estado a "En curso", desglose explícito de funciones `Obtener*`/`Mostrar*` en la Sección 6 (§14.3) y actualización del cuadro de verificación. |
+| 2026-12-05 | Registrada la implementación y verificación automatizada/manual del bloque de Discos (`discos.go` y `discos_test.go`). |
+
 
 --------------------------------------------------------------------------------
 
