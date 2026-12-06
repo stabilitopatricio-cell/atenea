@@ -45,7 +45,7 @@ Se siguen las convenciones del lenguaje Go, aunque el contenido sea español:
 | Acrónimos | Mayúsculas consistentes | `ID`, `CPU`, `RAM` (no `Id`, `Cpu`) |
 
 Los identificadores **no llevarán tildes ni ñ**: `informacion`, no `información`; `depuracion`, no `depuración`.
-Cada identificador nuevo se registrará en `docs/glosario.md` con su traducción al inglés prevista.
+Cada identificador nuevo se registrará en `docs/03-glosario.md` con su traducción al inglés prevista.
 
 ### Abreviaturas en identificadores
 
