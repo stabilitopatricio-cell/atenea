@@ -5,7 +5,7 @@ Plan general de módulos, estado de avance y criterios globales de cierre. Este 
 | Campo | Valor |
 | ------ | ------ |
 | **Proyecto** | Atenea |
-| **Última revisión** | 2026-12-03 |
+| **Última revisión** | 2026-12-05 |
 | **Estado global** | Módulo 0 cerrado; Módulo 1 en curso |
 
 ---
@@ -18,7 +18,7 @@ Plan general de módulos, estado de avance y criterios globales de cierre. Este 
    * El código compila sin errores ni advertencias.
    * Pruebas automatizadas en verde (`go test ./...` pasa sin fallos).
    * Prueba manual verificada y registrada en la sección "Verificación" del documento del módulo.
-   * Registros en `docs/bitacora/`, `docs/glosario.md` y `CHANGELOG.md` actualizados.
+   * Registros en [`docs/bitacora/`](../docs/bitacora/), [`docs/03-glosario.md`](../docs/03-glosario.md) y [`CHANGELOG.md`](../CHANGELOG.md) actualizados.
 
 ---
 
@@ -41,9 +41,9 @@ Plan general de módulos, estado de avance y criterios globales de cierre. Este 
 * **Estado general**: En curso.
 * **Documento de diseño**: [`docs/modulos/01-informacion-sistema.md`](../docs/modulos/01-informacion-sistema.md).
 * **Desglose de bloques de trabajo**:
-  1. **Bloque RAM**: Obtención (`ram.go`) y presentación (`MostrarInfoRAM`). **Completado y verificado**.
-  2. **Bloque CPU**: Obtención (`cpu.go`) y presentación (`MostrarInfoCPU`). **Completado y verificado**.
-  3. **Bloque Discos**: Obtención y presentación de espacio y particiones. **Pendiente**.
+  1. **Bloque RAM**: Obtención (`ObtenerInfoRAM`) y presentación (`MostrarInfoRAM`). **Completado y verificado**.
+  2. **Bloque CPU**: Obtención (`ObtenerInfoCPU`) y presentación (`MostrarInfoCPU`). **Completado y verificado**.
+  3. **Bloque Discos**: Obtención (`ObtenerInfoDiscos`) y presentación (`MostrarInfoDiscos`) de espacio y particiones. **Completado y verificado**.
   4. **Bloque Procesos**: Obtención y presentación de procesos activos (PID y nombre). **Pendiente**.
   5. **Refactorización estética pospuesta**: Ajustes de formato (`%2.f`, saltos de línea y comentarios). **Pendiente tras completar la funcionalidad**.
 
@@ -66,6 +66,7 @@ Plan general de módulos, estado de avance y criterios globales de cierre. Este 
 | 2026-11-18 | Creación de la hoja de ruta preliminar. |
 | 2026-11-21 | Inclusión de pruebas automatizadas en criterios de cierre. |
 | 2026-12-03 | Depuración documental: actualización al estado real (Módulo 0 cerrado, Módulo 1 en curso por bloques) y eliminación de duplicidades con los documentos de diseño. |
+| 2026-12-05 | Actualización del estado del bloque Discos del Módulo 1 a "Completado y verificado" tras su implementación y verificación. |
 
 
 ---
