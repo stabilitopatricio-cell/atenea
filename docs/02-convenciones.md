@@ -202,31 +202,74 @@ Aplica desde el Módulo 1 en adelante (el Módulo 0 carecía de código funciona
 | **Glosario** | **Continuo** | Al crear cada identificador nuevo |
 | **CHANGELOG** | **Al cerrar hito** | Al publicar versión o cerrar módulo |
 
---------------------------------------------------------------------------------
+---
 
 ## 13. README de carpeta
 
-Cada carpeta del repositorio documenta su propia razón de existir mediante un `README.md` estable.
+> Cada carpeta del repositorio documenta su propia razón de existir.
 
 ### 13.1 Regla general
 
-Toda carpeta del repositorio incluye un `README.md` que declara:
-* **Objeto de existencia:** Qué debe contener la carpeta y qué **no** debe contener.
-* **Protocolo:** Cómo se nombran los archivos y qué estructura interna siguen (o "No aplica" explícito).
+Toda carpeta del repositorio incluye un archivo `README.md` que declara:
+
+- **Objeto de existencia:** qué debe contener la carpeta y qué **no** debe contener.
+  Toda carpeta existe por un motivo concreto y bien definido, incluso si ese motivo
+  es puramente organizacional (agrupar subcarpetas). El motivo se declara siempre,
+  para evitar reestructuraciones infundadas por olvido del propósito original.
+- **Protocolo:** cómo se nombran los archivos y qué estructura interna siguen,
+  cuando aplique. Cuando no exista protocolo, se declara
+  como "no aplica" de forma explícita, para distinguir "no hay protocolo" de
+  "se olvidó documentarlo".
 
 ### 13.2 Objeto de existencia
 
-Se describe en términos de **tipo de archivo**, no de inventarios de archivos concretos.
+Se describe en términos de **tipo de archivo**, no de archivos concretos.
 
-### 13.3 Contenido prohibido en README de carpeta
+| Válido | Inválido |
+|---|---|
+| "Aquí viven las funciones que obtienen y muestran información del sistema, un archivo por recurso" | "Aquí están `ram.go` y `cpu.go`" |
+
+Debe declarar también qué **no** debe contener la carpeta (en medida de lo posible), para evitar que se
+llene de lo que no le corresponde. Ejemplo: "aquí no va código de presentación
+ni configuración del ejecutable".
+
+### 13.3 Protocolo
+
+Cuando la carpeta tenga reglas propias de nombrado o estructura interna (por
+ejemplo, un archivo de test por archivo de código), se declaran aquí.
+
+Las reglas que ya estén fijadas en este documento se **referencian** por sección,
+no se copian. Una norma copiada en dos sitios es una norma que se puede
+desincronizar.
+
+### 13.4 Contenido prohibido
+
+El README de carpeta **no** incluye:
 
 | Elemento prohibido | Motivo | Dónde consultarlo |
-| ------ | ------ | ------ |
-| **Inventario de archivos actuales** | Se desincroniza al añadir/quitar archivos | `tree` o `git` |
-| **Estado de la carpeta** ("completa", "en progreso") | Información mutable con otro dueño | `01-hoja-de-ruta.md` y bitácora |
-| **Copia de normas ya fijadas en convenciones** | Duplicación propensa a desincronización | `02-convenciones.md` |
+|---|---|---|
+| **Inventario de archivos actuales** | Al añadir o quitar un archivo, el inventario miente | `tree` o `git` |
+| **Estado de la carpeta** ("completa", "en progreso") | Es estado mutable y ya tiene dueño | `01-hoja-de-ruta.md` (módulos) y bitácora (decisiones) |
+| **Copia de normas ya fijadas en este documento** | Duplicación que se desincroniza | La sección correspondiente de `02-convenciones.md` |
 
---------------------------------------------------------------------------------
+La distinción que lo resuelve: **objeto y protocolo son estables** (definen la
+carpeta, cambian poco); **inventario y estado son mutables** (cambian con cada
+archivo, tienen fuente única en otro sitio). El README documenta lo estable.
+
+### 13.5 Nombre
+
+El archivo se llama `README.md`, en mayúsculas, sin prefijo numérico ni sufijo.
+Es el nombre estándar que GitHub y la mayoría de herramientas reconocen y muestran
+al abrir la carpeta.
+
+### 13.6 Relación con el resto de la documentación
+
+El README de carpeta es documentación **local y estable**: describe qué es la
+carpeta, no qué contiene ahora ni en qué estado está. La información mutable
+(estado, inventario, verificación) tiene su propia fuente única y no se duplica
+aquí.
+
+---
 
 ## 14. Arquitectura del código
 
@@ -248,7 +291,7 @@ Las funciones que **obtienen datos** (`ObtenerInfoX`) devuelven un valor y un er
 
 **Una función + su test.** No se da una función de obtención de datos por terminada sin su prueba automatizada en verde. Excepción documentada: las funciones `Mostrar*` (presentación) se verifican manualmente.
 
---------------------------------------------------------------------------------
+---
 
 ## Registro de cambios de este documento
 
