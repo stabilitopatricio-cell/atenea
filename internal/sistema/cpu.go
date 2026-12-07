@@ -66,30 +66,37 @@ func MostrarInfoCPU() {
 	if err != nil {
 		fmt.Println("\n Nombre de procesador: no disponible ")
 	} else {
-		fmt.Printf(" Nombre de procesador: %s ", nombreCPU)
+		fmt.Printf(" Nombre de procesador:     %s ", nombreCPU)
 	}
 
 	nucleosFisicos, nucleosLogicos, err := ObtenerNumNucleos()
 	if err != nil {
-		fmt.Println("\n Núcleos físicos: no disponibles ")
+		fmt.Println(" Núcleos físicos: no disponibles ")
 		fmt.Println(" Núcleos lógicos: no disponibles ")
 
 	} else {
-		fmt.Printf("\n Núcleos físicos: %d ", nucleosFisicos)
-		fmt.Printf("\n Núcleos lógicos: %d ", nucleosLogicos)
+		fmt.Printf("\n Núcleos físicos:        %d ", nucleosFisicos)
+		fmt.Printf("\n Núcleos lógicos:        %d ", nucleosLogicos)
 	}
 
 	temperaturas, err := ObtenerTemperaturasCPU()
 	if err != nil || len(temperaturas) == 0 {
-		fmt.Print("\n Temperatura no disponible ")
+		fmt.Print(" Temperatura no disponible ")
 	} else {
-		fmt.Printf("\n Temperatura: %2.f C |", temperaturas[0].Temperature)
+		fmt.Printf("Temperatura:               %2.f C |", temperaturas[0].Temperature)
 	}
 
 	usoCPU, err := ObtenerUsoCPU(1 * time.Second)
 	if err != nil {
-		fmt.Println("\n Uso de CPU: no disponible ")
+		fmt.Println("Uso de CPU: no disponible ")
 	} else {
 		fmt.Printf("\n Uso de CPU: %.1f%% ", usoCPU)
+		for nucleo, uso := range usoCPU {
+
+			fmt.Println("")
+			fmt.Printf(" Núcleo:     %v | Uso: %.2f %% \n", nucleo, uso)
+
+		}
+
 	}
 }
