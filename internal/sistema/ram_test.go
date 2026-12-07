@@ -21,4 +21,6 @@ func TestObtenerInfoRAM(t *testing.T) {
 	} else {
 		t.Log("=======< Comprobada la recepción de información de RAM >=======")
 	}
+
+	t.Logf("=======< Total: %v GB| Usado: %.2f %% >=======", (v.Total / 1024 / 1024 / 1024), v.UsedPercent)
 }
