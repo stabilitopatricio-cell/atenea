@@ -11,3 +11,9 @@ Punto de entrada del ejecutable de Atenea.
 ## Protocolo
 
 No aplica.
+
+---
+
+> - Documento diseñado por Dédalo. 
+
+> - Revisado y validado por Stapaher.

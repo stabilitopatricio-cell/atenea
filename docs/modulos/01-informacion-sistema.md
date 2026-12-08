@@ -6,7 +6,7 @@ Documento de diseño. Se escribe **antes** de implementar el módulo y se actual
 | ------ | ------ |
 | **Módulo** | 1 |
 | **Estado** | En curso |
-| **Última revisión** | 2026-12-05 |
+| **Última revisión** | 2026-12-08 |
 
 --------------------------------------------------------------------------------
 
@@ -72,14 +72,22 @@ Siguiendo la Sección 14.3 de `02-convenciones.md`, se mantiene la separación e
 
 | Función | Paquete | Responsabilidad | Tipo | Estado |
 | ------ | ------ | ------ | ------ | ------ |
+| R A M |||||
 | `ObtenerInfoRAM` | sistema | Obtener métricas de memoria RAM | Obtención | **Completado y testeado** |
 | `MostrarInfoRAM` | sistema | Formatear y mostrar en consola la RAM | Presentación | **Completado y verificado** |
-| `ObtenerInfoCPU` | sistema | Obtener porcentaje de CPU y número de núcleos | Obtención | **Completado y testeado** |
+| C P U |||||
+| `ObtenerNumNucleos` | sistema | Obtener número de núcleos físicos y lógicos | Obtención | **Completado y testeado** |
+| `ObtenerNombreCPU` | sistema | Obtener nombre y modelo del procesador | Obtención | **Completado y testeado** |
+| `ObtenerTemperaturasCPU` | sistema | Obtener sensores de temperatura del sistema | Obtención | **Completado y testeado** |
+| `ObtenerUsoCPU` | sistema | Obtener porcentaje de uso por núcleo lógico | Obtención | **Completado y testeado** |
 | `MostrarInfoCPU` | sistema | Formatear y mostrar en consola la CPU | Presentación | **Completado y verificado** |
+| D I S C O S |||||
 | `ObtenerInfoDiscos` | sistema | Obtener particiones y espacio de discos | Obtención | **Completado y testeado** |
 | `MostrarInfoDiscos` | sistema | Formatear y mostrar en consola los discos | Presentación | **Completado y verificado** |
+| P R O C E S O S |||||
 | `ObtenerProcesos` | sistema | Obtener lista de procesos activos | Obtención | Pendiente |
 | `MostrarProcesos` | sistema | Formatear y mostrar en consola los procesos | Presentación | Pendiente |
+| I N T E G R A C I Ó N   F I N A L |||||
 | `MostrarInformacion` | sistema | Orquestar la llamada a los cuatro bloques de presentación | Orquestador | Pendiente de integración final |
 
 `main` llamará únicamente a `MostrarInformacion`.
@@ -112,12 +120,19 @@ Siguiendo la Sección 14.3 de `02-convenciones.md`, se mantiene la separación e
 
 | Fecha | Función | Método | Resultado |
 | ------ | ------ | ------ | ------ |
+| R A M ||||
 | 2026-11-21 | `ObtenerInfoRAM` | `go test ./...` | Test pasa: datos no nulos, Total > 0, UsedPercent en rango |
 | 2026-11-21 | `MostrarInfoRAM` | Ejecución en Windows; comparación con Administrador de tareas | Valores coherentes en orden de magnitud. Precisión: 2 decimales (Atenea) vs. 1 decimal (Windows), aceptado |
-| 2026-11-27 | `ObtenerInfoCPU` | `go test ./...` | Test pasa: número de núcleos > 0 y porcentaje en rango validado |
-| 2026-11-27 | `MostrarInfoCPU` | Ejecución en Windows; comparación con Administrador de tareas | Muestra porcentaje global y desglose por núcleo de forma coherente |
+| C P U ||||
+| 2026-11-27 | `ObtenerNumNucleos` | `go test ./...` | Test pasa: número de núcleos > 0 y lógicos ≥ físicos |
+| 2026-11-27 | `ObtenerNombreCPU` | `go test ./...` | Test pasa: nombre no vacío |
+| 2026-11-27 | `ObtenerTemperaturasCPU` | `go test ./...` | Test pasa (o SKIP si WMI no expone sensores) |
+| 2026-11-27 | `ObtenerUsoCPU` | `go test ./...` | Test pasa: valores por núcleo en rango [0-100] |
+| 2026-11-27 | `MostrarInfoCPU` | Ejecución en Windows; comparación con Administrador de tareas | Muestra nombre, núcleos y temperatura correctamente. |
+| 2026-12-07 | `MostrarInfoCPU` | Ejecución en Windows; comparación con Administrador de tareas | Se añade el desglose de uso por núcleo lógico. |
+| D I S C O S ||||
 | 2026-12-05 | `ObtenerInfoDiscos` | `go test ./...` | Test pasa: detecta particiones activas, valida `Path` no vacío, `Total` > 0 y `UsedPercent` en rango [0-100%]. Tolerancia a fallos en unidades inaccesibles confirmada. |
-| 2026-12-05 | `MostrarInfoDiscos` | Ejecución manual (`go run cmd/atenea/main.go`); comparación con Administrador de tareas | Bloque formateado en GB (Total, Usado, Libre) y porcentaje de uso por partición presentado correctamente en consola. NOTA: No tengo información en el tipo de formato de archivos (Quedará pendiente de solucionar en alguna refactorización), no obstante es concidente con el administrador de tareas |
+| 2026-12-05 | `MostrarInfoDiscos` | Ejecución manual (`go run cmd/atenea/main.go`); comparación con Administrador de tareas | Bloque formateado en GB (Total, Usado, Libre) y porcentaje de uso por partición presentado correctamente en consola. **NOTA:** No tengo información del tipo de formato de archivos (Quedará pendiente de solucionar en alguna refactorización), no obstante es coincidente con el administrador de tareas |
 
 --------------------------------------------------------------------------------
 
@@ -130,6 +145,7 @@ Siguiendo la Sección 14.3 de `02-convenciones.md`, se mantiene la separación e
 | 2026-11-27 | Registrada la verificación de las funciones de CPU. |
 | 2026-12-03 | Actualización de estado a "En curso", desglose explícito de funciones `Obtener*`/`Mostrar*` en la Sección 6 (§14.3) y actualización del cuadro de verificación. |
 | 2026-12-05 | Registrada la implementación y verificación automatizada/manual del bloque de Discos (`discos.go` y `discos_test.go`). |
+| 2026-12-08 | Sustitución de `ObtenerInfoCPU` (inexistente) por las cuatro funciones reales del bloque CPU en la Sección 6, y reestructuración de la tabla. |
 
 
 --------------------------------------------------------------------------------

@@ -7,7 +7,7 @@ Suite modular de mantenimiento y optimización para Windows, escrita en Go.
 
 ---
 
-## Sobre este proyecto
+## 1. Sobre este proyecto
 
 Atenea es un **proyecto de formación autodidacta** en programación. Se desarrolla a
 tiempo parcial, compaginado con un empleo a tiempo completo y una familia, por lo que
@@ -21,12 +21,12 @@ algo real, útil y comprensible de principio a fin.
 
 ---
 
-## Módulos
+## 2. Módulos
 
 | Nº | Módulo | Estado |
 |---|---|---|
 | 0 | Base del proyecto: entorno, estructura y documentación | ✅ Completado |
-| 1 | Información del sistema: CPU y RAM | 🔄 En desarrollo (CPU y RAM completados; discos y procesos pendientes) |
+| 1 | Información del sistema: CPU, RAM, DISCOS y PROCESOS | 🔄 En desarrollo |
 | 2 | Limpieza de archivos temporales | ⏳ Pendiente |
 | 3 | Gestión de procesos | ⏳ Pendiente |
 | 4 | Consulta del registro de Windows | ⏳ Pendiente |
@@ -35,7 +35,7 @@ El detalle de cada módulo vive en [`docs/modulos/`](docs/modulos/).
 
 ---
 
-## Requisitos
+## 3. Requisitos
 
 - **Go 1.27 o superior.** Verificar con `go version`.
 - **Windows** (x86-64). El proyecto está diseñado para Windows; no se garantiza su
@@ -43,7 +43,7 @@ El detalle de cada módulo vive en [`docs/modulos/`](docs/modulos/).
 
 ---
 
-## Cómo ejecutar
+## 4. Cómo ejecutar
 
 Desde la raíz del proyecto:
 
@@ -53,7 +53,7 @@ Si es la primera ejecución, Go descargará las dependencias declaradas en `go.m
 
 ---
 
-## Cómo ejecutar los tests
+## 5. Cómo ejecutar los tests
 
 `go test ./...`
 
@@ -66,7 +66,7 @@ sensores. Es un resultado válido: documenta una limitación de la plataforma, n
 
 ---
 
-## Documentación
+## 6. Documentación
 
 - [Documento fundacional](docs/00-fundamentos.md) — origen, propósito y reglas del proyecto
 - [Hoja de ruta](docs/01-hoja-de-ruta.md) — plan de módulos y criterios de cierre
@@ -77,13 +77,13 @@ sensores. Es un resultado válido: documenta una limitación de la plataforma, n
 
 ---
 
-## Autores
+## 7. Autores
 
 - **Stapaher** — Fundador y desarrollador principal.
 - **Dédalo** — Colaborador y guía técnico (modelo LLM). Coautor documental.
 
 ---
 
-## Licencia
+## 8. Licencia
 
 MIT. Véase [LICENSE](LICENSE).

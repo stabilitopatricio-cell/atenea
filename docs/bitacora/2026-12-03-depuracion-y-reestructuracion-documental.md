@@ -34,5 +34,6 @@
 
 --------------------------------------------------------------------------------
 
-* Documento diseñado por Dédalo.
-* Revisado y validado por Stapaher.
+> - Documento diseñado por Dédalo.
+
+> - Revisado y validado por Stapaher.

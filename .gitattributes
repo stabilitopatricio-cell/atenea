@@ -1,0 +1,2 @@
+# Forzar LF en archivos Go para que gofmt -l sea fiable en Windows
+*.go text eol=lf

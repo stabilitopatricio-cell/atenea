@@ -3,7 +3,7 @@
 > Notas propias sobre los conceptos básicos de Go necesarios para el Módulo 0.
 > No es traducción de la documentación oficial: son explicaciones con nuestras palabras.
 > Las fuentes oficiales se citan al final de cada sección y se consolidan en la Bibliografía.
-> Última revisión: 2026-11-20
+> Última revisión: 2026-12-08
 
 ---
 
@@ -223,8 +223,10 @@ dónde poner las llaves, etc.). En Go, el estilo lo decide `gofmt`, no el progra
   gofmt -w .
   ```
 
-**Regla del proyecto:** todo el código debe pasar por `gofmt` antes de un commit. Si
-VS Code lo aplica al guardar, esto se cumple automáticamente.
+**Regla del proyecto:** todo el código debe pasar por `gofmt` antes de un commit. VS
+Code lo aplica al guardar (`editor.formatOnSave`). Para que la verificación independiente
+con `gofmt -l` sea fiable en Windows, el repositorio incluye un `.gitattributes` que
+fuerza LF en los archivos `.go`.
 
 > **Fuente:** [5]
 
@@ -250,6 +252,7 @@ bibliografía por buena** (regla del proyecto: la fuente oficial prevalece sobre
 | Fecha | Cambio |
 |---|---|
 | 2026-11-20 | Creación inicial. Siete conceptos fundamentales del Módulo 0. |
+| 2026-12-08 | Aclaración en §7 sobre `.gitattributes` para que la verificación con `gofmt -l` sea fiable en Windows. |
 
 ---
 
