@@ -6,7 +6,7 @@ Diccionario de identificadores y términos del proyecto. Documento **vivo**: cre
 
 | Campo | Valor |
 | ------ | ------ |
-| **Última revisión** | 2026-12-05 |
+| **Última revisión** | 2026-12-08 |
 
 ---
 
@@ -16,12 +16,18 @@ Tabla de equivalencias entre el identificador en español (utilizado en la fase 
 
 | Español (actual) | Inglés (futuro) | Paquete / archivo | Notas |
 | ------ | ------ | ------ | ------ |
+| R A M ||||
 | `ObtenerInfoRAM` | `GetRAMInfo` | `internal/sistema/ram.go` | Obtiene el estado de memoria RAM vía gopsutil |
 | `MostrarInfoRAM` | `ShowRAMInfo` | `internal/sistema/ram.go` | Formatea y muestra por consola la información de RAM |
 | `ram.go` | `ram.go` | `internal/sistema/` | Archivo de funciones relacionadas con RAM |
-| `ObtenerInfoCPU` | `GetCPUInfo` | `internal/sistema/cpu.go` | Obtiene el uso global de CPU vía gopsutil |
+| C P U ||||
+| `ObtenerNumNucleos` | `GetCoreCount` | `internal/sistema/cpu.go` | Obtiene el número de núcleos físicos y lógicos vía gopsutil |
+| `ObtenerNombreCPU` | `GetCPUName` | `internal/sistema/cpu.go` | Obtiene el nombre y modelo del procesador vía gopsutil |
+| `ObtenerTemperaturasCPU` | `GetCPUTemperatures` | `internal/sistema/cpu.go` | Obtiene los sensores de temperatura del sistema vía gopsutil |
+| `ObtenerUsoCPU` | `GetCPUUsage` | `internal/sistema/cpu.go` | Obtiene el porcentaje de uso por núcleo lógico vía gopsutil |
 | `MostrarInfoCPU` | `ShowCPUInfo` | `internal/sistema/cpu.go` | Formatea y muestra por consola la información de CPU |
 | `cpu.go` | `cpu.go` | `internal/sistema/` | Archivo de funciones relacionadas con CPU |
+| D I S C O S ||||
 | `ObtenerInfoDiscos` | `GetDiskInfo` | `internal/sistema/discos.go` | Obtiene la información de uso de espacio de las particiones activas vía gopsutil |
 | `MostrarInfoDiscos` | `ShowDiskInfo` | `internal/sistema/discos.go` | Formatea y muestra por consola la información de uso de espacio de discos |
 | `discos.go` | `disks.go` | `internal/sistema/` | Archivo de funciones relacionadas con discos y almacenamiento |
@@ -63,6 +69,7 @@ Tabla de equivalencias entre el identificador en español (utilizado en la fase 
 | 2026-11-22 | Adición de los identificadores del bloque RAM (`ObtenerInfoRAM`, `MostrarInfoRAM`, `ram.go`). |
 | 2026-12-03 | Adición de los identificadores del bloque CPU (`ObtenerInfoCPU`, `MostrarInfoCPU`, `cpu.go`) y actualización de la revisión general. |
 | 2026-12-05 | Adición de los identificadores del bloque Discos (`ObtenerInfoDiscos`, `MostrarInfoDiscos`, `discos.go`). |
+| 2026-12-08 | Sustitución de `ObtenerInfoCPU` (inexistente) por las cuatro funciones reales del bloque CPU (`ObtenerNumNucleos`, `ObtenerNombreCPU`, `ObtenerTemperaturasCPU`, `ObtenerUsoCPU`), y reestructuración de la tabla. |
 
 ---
 

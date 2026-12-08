@@ -15,15 +15,14 @@ de cada módulo y el glosario de identificadores.
 
 - **Documentos de nivel general:** prefijo numérico (`00-`, `01-`, `02-…`) que fija
   su orden de lectura.
-- **Carpetas**: De ser necesaria una carpeta, se creará cuando existan al menos 3 archivos que contener.
+- **Carpetas**: De ser necesaria una carpeta, se creará cuando existan al menos 3 archivos que la justifiquen.
 
-#### · **Índice de navegación:** si se necesita, se crea `indice.md` en esta carpeta.
-
-Es un archivo mutable que lista los documentos existentes y su función. No se considera documentación normativa.
+- **Índice de navegación:** si se necesita, se crea `indice.md` en esta carpeta.
+  + Es un archivo mutable que lista los documentos existentes y su función. No se considera documentación normativa.
 
 | Regla | Detalle |
 |---|---|
-| Estructura | Tabla  Documento - Función . Primero los documentos en orden numérico, después las carpetas. |
+| Estructura | Tabla Documento - Función . Primero los documentos en orden numérico, después las carpetas. |
 | Qué no incluye | Estado, fechas de modificación ni resumen de contenido. Solo nombre y función en una línea. |
 | Cuándo se actualiza | Al añadir, eliminar o renombrar un documento de nivel general o una carpeta. |
     

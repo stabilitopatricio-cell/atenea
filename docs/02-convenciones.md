@@ -3,7 +3,7 @@ Reglas de estilo, arquitectura y organización del proyecto. Normativo: si algo 
 
 | Campo | Valor |
 | ------ | ------ |
-| **Última revisión** | 2026-12-03 |
+| **Última revisión** | 2026-12-08 |
 
 --------------------------------------------------------------------------------
 
@@ -28,7 +28,7 @@ Reglas de estilo, arquitectura y organización del proyecto. Normativo: si algo 
 * Sin tildes, sin ñ, sin diéresis, sin caracteres especiales.
 * Sin espacios.
 * Separador: guion medio (`-`) para documentos y carpetas; guion bajo (`_`) para archivos `.go` cuando sea necesario (preferir una sola palabra siempre que sea posible).
-* Ejemplos válidos: `informacion_sistema.go`, `bitacora/`, `00-fundamentos.md`, `glosario.md`.
+* Ejemplos válidos: `informacion_sistema.go`, `bitacora/`, `00-fundamentos.md`, `archivo.md`.
 * Ejemplos inválidos: `información.go`, `Sistema.go`, `mi archivo.go`.
 
 --------------------------------------------------------------------------------
@@ -64,7 +64,7 @@ Se rechazan:
 
 ## 4. Formato del código
 
-* **`gofmt` es obligatorio.** VS Code lo aplica al guardar (`editor.formatOnSave`).
+* **`gofmt` es obligatorio.** VS Code lo aplica al guardar (`editor.formatOnSave`). Para que la verificación con `gofmt -l` sea fiable en Windows, el repositorio incluye un `.gitattributes` que fuerza LF en los archivos `.go` (ver raíz del repositorio).
 * **Tabuladores**, no espacios. Es la convención de Go y `gofmt` los aplica por defecto.
 * **Longitud de línea:** La que determine `gofmt`. No se impone un límite arbitrario.
 * **Llaves:** Siempre en la misma línea de la declaración (exigencia del compilador de Go).
@@ -111,8 +111,9 @@ Formato: `tipo: descripción breve en minúsculas`
 ## 8. Ramas
 
 * `main` es la rama principal y siempre debe estar estable.
-* Para trabajo en curso, ramas descriptivas: `feat/modulo-sistema`, `fix/calculo-memoria`.
-* Se permite trabajar directamente sobre `main` si el cambio es pequeño. Para cambios grandes o experimentales, se requiere rama.
+* Para trabajo en curso, ramas descriptivas: `feat/modulo-sistema`, `fix/calculo-memoria`, `docs/glosario-bloque-discos`.
+* **`main` está protegida en GitHub:** todo cambio pasa por Pull Request, sin excepciones, incluidos los administradores. El push directo está bloqueado por regla de repositorio.
+* Se permite trabajar directamente sobre una rama de trabajo personal sin PR intermedio; el PR se abre al final, cuando la unidad de trabajo está completa. Pero `main` solo recibe cambios vía PR.
 
 --------------------------------------------------------------------------------
 
@@ -302,8 +303,11 @@ Las funciones que **obtienen datos** (`ObtenerInfoX`) devuelven un valor y un er
 | 2026-11-21 | Adición de la sección 11 "Pruebas" y renumeración de la sección "Documentación" de 11 -> 12. |
 | 2026-11-27 | Adición de protocolo procedimental respecto al Momento de la Documentación, integrado en la sección 12. |
 | 2026-11-29 | Adición de la sección 13 - README de carpeta |
-| 2026-12-03 | Adición de las sección 14 - Arquitectura del código.
+| 2026-12-03 | Adición de las sección 14 - Arquitectura del código. |
 | 2026-12-03 | Depuración documental: consolidación de la Sección 14 como fuente única de arquitectura y eliminación de explicaciones duplicadas en la Sección 11. |
+| 2026-12-08 | Corrección de erratas varias y ejemplos en Sección 2. |
+| 2026-12-08 | Aclaración en §4 sobre `.gitattributes` para que la verificación con `gofmt -l` sea fiable en Windows. |
+| 2026-12-08 | Corrección de la Sección 8: `main` está protegida en GitHub y todo cambio pasa por PR. Se aclara el uso de ramas de trabajo personales. |
 
 ---
 

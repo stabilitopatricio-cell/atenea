@@ -25,7 +25,7 @@ No nace como un producto cerrado ni como un sustituto de las utilidades del sist
 
 Atenea nace de tres necesidades concretas:
 
-1. **Recuperar la motivación mediante un proyecto real y útil.** El estudio autodidacta abstracto de la programación me ha generado un bloqueo motivacional; con esto, se busco un proyecto con funcionalidades visibles, escalables y progreso tangible que reduzca la carga psicológica.
+1. **Recuperar la motivación mediante un proyecto real y útil.** El estudio autodidacta abstracto de la programación me ha generado un bloqueo motivacional; con esto, se buscó un proyecto con funcionalidades visibles, escalables y progreso tangible que reduzca la carga psicológica.
 2. **Aprender construyendo, bloque a bloque.** Cada módulo introduce los conceptos necesarios en el momento en que se necesitan, no antes.
 3. **Producir algo con valor práctico propio.** Una herramienta que su autor use, entienda y pueda mantener sin depender de cajas negras.
 

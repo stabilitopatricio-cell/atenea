@@ -10,9 +10,8 @@ la memoria de cualquiera de los autores.
 **Qué contiene:** documentación oficial (enlaces y, cuando sea posible, copia local
 del texto) de las herramientas, lenguajes, bibliotecas y APIs que usa el proyecto.
 
-**Qué no contiene:** código del proyecto, apuntes personales, tutoriales no oficiales,
-ni documentación de recursos que el proyecto no use. Tampoco contiene documentación
-de una versión distinta a la que usa el proyecto.
+**Qué no contiene:** código del proyecto, tutoriales basados en información no oficial, 
+documentación de recursos que el proyecto no use ni documentación de una versión distinta a la que usa el proyecto.
 
 ## Protocolo
 

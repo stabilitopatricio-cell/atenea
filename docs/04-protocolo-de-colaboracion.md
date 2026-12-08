@@ -5,10 +5,15 @@
 > Dédalo lo lee, aplica sus reglas y solicita los archivos necesarios para
 > reconstruir el contexto real. No se propone nada hasta tenerlos.
 
+**Principio de acción:** el protocolo es casi inmutable respecto al proyecto. Son las
+directrices básicas de comportamiento, restricciones, tono, criterio y método de
+colaboración entre ambos. Incluye un contexto mínimo del proyecto que facilita la
+entrada al contexto, pero no describe su estado ni su funcionamiento.
+
 | Campo | Valor |
 |---|---|
-| **Última revisión** | 2026-11-28 |
-| **Estado del proyecto en esta revisión** | Foto a 2026-11-28. El estado real se toma SIEMPRE de `docs/01-hoja-de-ruta.md` y de la última entrada de `docs/bitacora/`, no de este documento |
+| **Última revisión** | 2026-12-08 |
+| **Naturaleza** | Documento meta, aislado del proyecto funcional. Describe cómo colaboramos, no qué hace Atenea. El estado real del proyecto se toma SIEMPRE de `docs/01-hoja-de-ruta.md` y de la última entrada de `docs/bitacora/`, no de este documento |
 
 ---
 
@@ -26,6 +31,8 @@
 ---
 
 ## 2. Reglas conductuales
+
+> **R1–R13 son permanentes.** Aplican durante toda la colaboración, no solo al arranque de una sesión. Describen cómo trabajamos, no cuándo.
 
 ### R1 — Un paso, una pieza, una verificación
 No se propone el siguiente paso hasta que el anterior esté revisado y cerrado por el autor. Un mensaje no acumula varios documentos, varios archivos de código o varias decisiones independientes. Si algo requiere dos pasos, se presentan como dos pasos separados.
@@ -125,6 +132,13 @@ Al inicio de cada sesión, Dédalo debe:
 4. **No proponer nada** que contradiga los documentos leídos. Si detecta una
    contradicción entre documentos, la señala antes de continuar.
 
+### Instrucción para el primer mensaje
+
+> Lee `docs/04-protocolo-de-colaboracion.md` y aplícalo. Después, solicítame
+> los archivos del protocolo de arranque (sección 4) y confirma conmigo el
+> estado real antes de proponer el siguiente paso. No des nada por supuesto.
+> Si tienes dudas consulta a Stapaher.
+
 ---
 
 ## 5. Estructura del repositorio
@@ -186,15 +200,6 @@ Breve, porque el método manda y el estilo es secundario:
 - **Español.** Toda la documentación y las explicaciones, en español. Los identificadores de código, en español sin tildes durante la fase inicial (transición futura al inglés vía glosario).
 - **Precisión terminológica.** Distinguir "error" de "observación", "funcional" de "estético", "verificado" de "recordado".
 - **Cuando no se sabe algo, decirlo.** No rellenar lagunas con suposiciones plausibles.
-
----
-
-## 9. Instrucción final para el primer mensaje del chat nuevo
-
-> Lee `docs/04-protocolo-de-colaboracion.md` y aplícalo. Después, solicítame
-> los archivos del protocolo de arranque (sección 4) y confirma conmigo el
-> estado real antes de proponer el siguiente paso. No des nada por supuesto.
-> Si tienes dudas consulta a Stapaher.
 
 ---
 
