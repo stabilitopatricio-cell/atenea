@@ -33,8 +33,8 @@ y preparar la corrección antes de que nada sea público.
 
 | Versión | Soportada |
 |---|---|
-| `v0.1.x` (última publicada) | ✅ Sí |
-| Versiones anteriores | ❌ No |
+| `v0.1.0` | ✅ Sí |
+| Versiones anteriores a `v0.1.0` | ❌ No |
 
 Atenea está en fase de desarrollo inicial (`v0.x.y`). La API y el comportamiento pueden
 cambiar entre versiones menores. Solo la **última versión publicada** recibe
