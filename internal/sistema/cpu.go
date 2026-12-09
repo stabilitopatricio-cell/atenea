@@ -48,7 +48,7 @@ func ObtenerTemperaturasCPU() ([]sensors.TemperatureStat, error) {
 
 }
 
-// ObtenerUsoCPU solicita a gopsutil y devuelve los sensores de temperatura en el sistema
+// ObtenerUsoCPU solicita a gopsutil y devuelve el porcentaje de uso de CPU por núcleo lógico
 func ObtenerUsoCPU(intervalo time.Duration) ([]float64, error) {
 
 	usos, err := cpu.Percent(intervalo, true)
@@ -90,7 +90,6 @@ func MostrarInfoCPU() {
 	if err != nil {
 		fmt.Println("Uso de CPU: no disponible ")
 	} else {
-		fmt.Printf("\n Uso de CPU: %.1f%% ", usoCPU)
 		for nucleo, uso := range usoCPU {
 
 			fmt.Println("")

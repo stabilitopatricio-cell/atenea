@@ -27,6 +27,7 @@ func ObtenerInfoDiscos() ([]*disk.UsageStat, error) {
 
 }
 
+// MostrarInfoDiscos obtiene y muestra por consola la información de uso de espacio de las particiones activas
 func MostrarInfoDiscos() {
 
 	fmt.Print("\n =======  D I S C O S  ======= \n")
@@ -39,11 +40,11 @@ func MostrarInfoDiscos() {
 
 		fmt.Printf(" Punto de montaje:    %s \n ", unidad.Path)
 		fmt.Printf(" Sistema de archivos: %s \n ", unidad.Fstype)
-		fmt.Printf(" Tamaño:              %v GB \n ", unidad.Total/1024/1024/1024)
-		fmt.Printf(" Espacio usado:       %v GB \n ", unidad.Used/1024/1024/1024)
-		fmt.Printf(" Porcentaje usado:    %v %% \n ", unidad.Used*100/unidad.Total)
-		fmt.Printf(" Espacio libre:       %v GB \n ", unidad.Free/1024/1024/1024)
-		fmt.Printf(" Porcentaje libre:    %v %% \n ", unidad.Free*100/unidad.Total)
+		fmt.Printf(" Tamaño:              %.2f GB \n ", float64(unidad.Total)/1024/1024/1024)
+		fmt.Printf(" Espacio usado:       %.2f GB \n ", float64(unidad.Used)/1024/1024/1024)
+		fmt.Printf(" Porcentaje usado:    %.2f %% \n ", unidad.UsedPercent)
+		fmt.Printf(" Espacio libre:       %.2f GB \n ", float64(unidad.Free)/1024/1024/1024)
+		fmt.Printf(" Porcentaje libre:    %.2f %% \n ", 100-unidad.UsedPercent)
 		fmt.Println("")
 
 	}

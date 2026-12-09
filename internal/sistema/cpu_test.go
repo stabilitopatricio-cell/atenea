@@ -46,7 +46,7 @@ func TestObtenerTemperaturasCPU(t *testing.T) {
 		if strings.Contains(msg, "Incompatible") || strings.Contains(msg, "Not Supported") {
 			t.Skipf("=======< ERROR: Datos no disponibles en esta plataforma: { %v } >=======", err)
 		}
-		t.Fatalf("=======< ERROR: No se ha recibido la información solictada: { %v } >=======", err)
+		t.Fatalf("=======< ERROR: No se ha recibido la información solicitada: { %v } >=======", err)
 	}
 	if temperaturas == nil {
 		t.Error("=======< ERROR: Slice con valor 'nil' >=======") // El slice puede valer 0, pero no nil.
@@ -75,5 +75,5 @@ func TestObtenerUsoCPU(t *testing.T) {
 			t.Errorf("=======< ERROR: Valor de CPU fuera de rango: { CPU: %d | Uso: %.2f} >=======", i, uso)
 		}
 	}
-	t.Logf("=======< Test: Uso: %.2f >=======", usos)
+	t.Logf("=======< Test: Uso: %v >=======", usos)
 }
