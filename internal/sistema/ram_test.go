@@ -22,5 +22,5 @@ func TestObtenerInfoRAM(t *testing.T) {
 		t.Log("=======< Comprobada la recepción de información de RAM >=======")
 	}
 
-	t.Logf("=======< Total: %v GB| Usado: %.2f %% >=======", (v.Total / 1024 / 1024 / 1024), v.UsedPercent)
+	t.Logf("=======< Total: %.2f GB | Usado: %.2f %% >=======", float64(v.Total)/1024/1024/1024, v.UsedPercent)
 }

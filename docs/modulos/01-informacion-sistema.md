@@ -6,7 +6,7 @@ Documento de diseño. Se escribe **antes** de implementar el módulo y se actual
 | ------ | ------ |
 | **Módulo** | 1 |
 | **Estado** | En curso |
-| **Última revisión** | 2026-12-08 |
+| **Última revisión** | 2026-12-09 |
 
 --------------------------------------------------------------------------------
 
@@ -18,7 +18,7 @@ Mostrar por consola información de los recursos del sistema: uso de CPU, memori
 
 ## 2. Alcance
 
-* Obtener y mostrar uso de CPU (global y por núcleo lógico).
+* Obtener y mostrar uso de CPU por núcleo lógico.
 * Obtener y mostrar número de núcleos (físicos y lógicos).
 * Obtener y mostrar uso de memoria RAM (total, usada, libre, porcentaje).
 * Obtener y mostrar espacio ocupado/libre por cada disco o partición montada.
@@ -146,6 +146,10 @@ Siguiendo la Sección 14.3 de `02-convenciones.md`, se mantiene la separación e
 | 2026-12-03 | Actualización de estado a "En curso", desglose explícito de funciones `Obtener*`/`Mostrar*` en la Sección 6 (§14.3) y actualización del cuadro de verificación. |
 | 2026-12-05 | Registrada la implementación y verificación automatizada/manual del bloque de Discos (`discos.go` y `discos_test.go`). |
 | 2026-12-08 | Sustitución de `ObtenerInfoCPU` (inexistente) por las cuatro funciones reales del bloque CPU en la Sección 6, y reestructuración de la tabla. |
+| 2026-12-09 | Aplicación de deuda técnica del paquete `sistema`: return en RAM, UsedPercent y formato GB en Discos, eliminación del global de CPU, formato de logs de test. Alcance §2 ajustado a "solo por núcleo". |
+| 2026-12-09 | En `MostrarInfoRAM` se añade `return` tras "no disponible" para evitar panic si `ObtenerInfoRAM` falla |
+| 2026-12-09 | En `MostrarInfoDiscos` se usa `unidad.UsedPercent` en lugar de calcular a mano; se elimina riesgo de división por cero. Formato `%.2f` en GB |
+| 2026-12-09 | En `MostrarInfoCPU` se elimina la impresión del uso global rota (`%.1f` sobre slice); se conserva solo el desglose por núcleo |
 
 
 --------------------------------------------------------------------------------
